@@ -39,6 +39,20 @@ LAST_RUN_NAME = "last_run.json"
 CONTAINER_CONFIG_PATH = "/app/last_run.json"
 PYDANTIC_CONFIG_ENV = "PYDANTIC_CONFIG_PATH"
 
+DEFAULT_LAUNCH_YEAR = 2027
+
+# requested target: source
+STANDARDIZED_REQUESTED_MOUNTS = {
+  "/app/logs": "tmp/logs",
+  "/app/tiles": "tmp/tiles",
+  "/app/sponsorships": "" # This is edited by the interface
+}
+
+# target: source
+STANDARDIZED_REQUIRED_MOUNTS = {
+  "/app/config/mission_config.json": "" # This is also edited by the interface
+}
+
 class Node_Type(Enum):
   NONE = 0
   GITHUB = 1
