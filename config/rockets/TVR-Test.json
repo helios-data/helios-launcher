@@ -1,6 +1,7 @@
 {
   "mission_name": "Ulysses",
   "event_name": "LC 2027",
+  "year": 2027,
   "rocket_name": "Ulysses",
   "callsign": "VA7FAH",
   "expected_apogee_m": 11000,
@@ -28,7 +29,12 @@
   "map": {
     "tile_url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     "user_agent": "helios-mission-control/0.1 (UBC Rocket)",
-    "prewarm": { "enabled": true, "radius_km": 12, "min_zoom": 9, "max_zoom": 14 }
+    "prewarm": {
+      "enabled": true,
+      "radius_km": 12,
+      "min_zoom": 9,
+      "max_zoom": 14
+    }
   },
   "nodes": {
     "name": "Helios",
