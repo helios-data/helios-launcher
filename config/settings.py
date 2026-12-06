@@ -44,7 +44,7 @@ DEFAULT_LAUNCH_YEAR = 2027
 LOGS_FOLDER = Path(TEMP_FOLDER) / "logs"
 TILES_FOLDER = Path(TEMP_FOLDER) / "tiles"
 
-# REQUIRED PATHS
+# These will always exist upon startup
 REQUIRED_PATHS = [
   TEMP_FOLDER,
   LOGS_FOLDER,
