@@ -1,6 +1,7 @@
 {
   "mission_name": "CLOUDBURST",
   "event_name": "LC 2026",
+  "year": 2026,
   "rocket_name": "CloudBurst",
   "callsign": "VA7FAH",
   "expected_apogee_m": 11000,
@@ -28,7 +29,12 @@
   "map": {
     "tile_url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     "user_agent": "helios-mission-control/0.1 (UBC Rocket)",
-    "prewarm": { "enabled": true, "radius_km": 12, "min_zoom": 9, "max_zoom": 14 }
+    "prewarm": {
+      "enabled": true,
+      "radius_km": 12,
+      "min_zoom": 9,
+      "max_zoom": 14
+    }
   },
   "nodes": {
     "name": "Helios",

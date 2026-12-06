@@ -18,8 +18,12 @@ def sanitize_node_name(name: str) -> str:
     return name
   return re.sub(r"\s+", "_", name.strip())
 
+DEFAULT_LAUNCH_YEAR = 2027
+
 ROOT = Path(__file__).parent.parent # repo root
 TEMP_FOLDER = "tmp"
+LOGS_FOLDER = Path(TEMP_FOLDER) / "logs"
+TILES_FOLDER = Path(TEMP_FOLDER) / "tiles"
 # Per-config runtime selections (device/port/volume/flag bindings) are cached
 # here so they survive a launcher restart.
 SETTINGS_FOLDER = "tmp/settings"
@@ -38,6 +42,26 @@ LAST_RUN_NAME = "last_run.json"
 # component's SDK reads PYDANTIC_CONFIG_PATH to find it.
 CONTAINER_CONFIG_PATH = "/app/last_run.json"
 PYDANTIC_CONFIG_ENV = "PYDANTIC_CONFIG_PATH"
+
+# These will always exist upon startup
+# Paths are relative to the root folder
+REQUIRED_PATHS = [
+  TEMP_FOLDER,
+  LOGS_FOLDER,
+  TILES_FOLDER,
+]
+
+# requested target: source
+STANDARDIZED_REQUESTED_MOUNTS = {
+  "/app/logs": str(LOGS_FOLDER),
+  "/app/tiles": str(TILES_FOLDER),
+  "/app/sponsorships": "" # This is edited by the interface
+}
+
+# target: source
+STANDARDIZED_REQUIRED_MOUNTS = {
+  "/app/config/mission_config.json": "" # This is also edited by the interface
+}
 
 class Node_Type(Enum):
   NONE = 0

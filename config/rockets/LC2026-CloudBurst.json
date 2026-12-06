@@ -1,6 +1,7 @@
 {
   "mission_name": "CLOUDBURST",
   "event_name": "LC 2026",
+  "year": 2026,
   "rocket_name": "CloudBurst",
   "callsign": "VA7FAH",
   "expected_apogee_m": 11000,
@@ -48,7 +49,7 @@
         "name": "HeliosCore",
         "id": "main",
         "location": "https://github.com/helios-data/helios-core",
-        "branch": "edward/new-features",
+        "branch": "main",
         "hash": "",
         "type": 1,
         "image_exists": null,
