@@ -9,6 +9,7 @@ from imgui_bundle import imgui, immapp, hello_imgui
 from utils import TreeNode, TreeUtils, DockerUtils
 from utils.pydantic.config import last_run_is_valid
 from .components import TreeComponent, EditorComponent, QuickActions
+from config.settings import STANDARDIZED_REQUESTED_MOUNTS, STANDARDIZED_REQUIRED_MOUNTS, ROOT, ROCKET_CONFIG_FOLDER, DEFAULT_LAUNCH_YEAR
 import serial.tools.list_ports
 
 WINDOW_NAME = "Project Helios Launcher"
@@ -228,6 +229,9 @@ class UserInterface:
     self.settings_applied = False
     self.settings_available = self.tree_utils.has_config_settings(name)
 
+    STANDARDIZED_REQUESTED_MOUNTS["/app/sponsorships"] = f"config/sponsorships/{self.loaded_config_meta.get("year", DEFAULT_LAUNCH_YEAR)}"
+    STANDARDIZED_REQUIRED_MOUNTS["/app/config/mission_config.json"] = str(ROOT / ROCKET_CONFIG_FOLDER / filename)
+
   def mark_tree_dirty(self):
     """Called on structural edits: the tree no longer matches the loaded config,
     so stop showing it as loaded and stop auto-saving its settings cache."""
@@ -347,6 +351,21 @@ class UserInterface:
         node.volumes = required.get('volumes', [])
         node.ports = required.get('ports', {})
         node.websites = required.get('websites', [])
+
+        # Override required/requested volumes
+        assert isinstance(node.volumes, list)
+        required_volumes_found = set()
+        for volume in node.volumes:
+          if volume["name"] in STANDARDIZED_REQUIRED_MOUNTS:
+            volume["source"] = STANDARDIZED_REQUIRED_MOUNTS[volume["name"]]
+            required_volumes_found.add(volume["name"])
+          elif volume["name"] in STANDARDIZED_REQUESTED_MOUNTS:
+            volume["source"] = STANDARDIZED_REQUESTED_MOUNTS[volume["name"]]
+        # Add any required mounts that were not found
+        for target, source in STANDARDIZED_REQUIRED_MOUNTS.items():
+          if target not in required_volumes_found:
+            node.volumes.append({"type": "folder", "name": target, "source": source})
+
     else:
       for child in node.children:
         self._scan_node_image_exists(child)

@@ -143,6 +143,20 @@ class DockerUtils:
         node.websites = data.get('websites', [])
         node.flags = data.get('flags', [])
 
+      # Override required/requested volumes
+        assert isinstance(node.volumes, list)
+        required_volumes_found = set()
+        for volume in node.volumes:
+          if volume["name"] in STANDARDIZED_REQUIRED_MOUNTS:
+            volume["source"] = STANDARDIZED_REQUIRED_MOUNTS[volume["name"]]
+            required_volumes_found.add(volume["name"])
+          elif volume["name"] in STANDARDIZED_REQUESTED_MOUNTS:
+            volume["source"] = STANDARDIZED_REQUESTED_MOUNTS[volume["name"]]
+        # Add any required mounts that were not found
+        for target, source in STANDARDIZED_REQUIRED_MOUNTS.items():
+          if target not in required_volumes_found:
+            node.volumes.append({"type": "folder", "name": target, "source": source})
+
         if node.devices or node.volumes:
           node.warning = True
 
