@@ -25,7 +25,8 @@ root_data = TreeNode("Helios", "root", [
 # Prune leftover stopped containers from build step
 os.environ["DOCKER_BUILDKIT"] = "1"
 
-os.makedirs(ROOT / TEMP_FOLDER, exist_ok=True)
+for required_path in REQUIRED_PATHS:
+  os.makedirs(ROOT / required_path, exist_ok=True)
 
 if __name__ == "__main__":
   UserInterface(root_data)

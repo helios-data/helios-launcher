@@ -41,10 +41,20 @@ PYDANTIC_CONFIG_ENV = "PYDANTIC_CONFIG_PATH"
 
 DEFAULT_LAUNCH_YEAR = 2027
 
+LOGS_FOLDER = Path(TEMP_FOLDER) / "logs"
+TILES_FOLDER = Path(TEMP_FOLDER) / "tiles"
+
+# REQUIRED PATHS
+REQUIRED_PATHS = [
+  TEMP_FOLDER,
+  LOGS_FOLDER,
+  TILES_FOLDER,
+]
+
 # requested target: source
 STANDARDIZED_REQUESTED_MOUNTS = {
-  "/app/logs": "tmp/logs",
-  "/app/tiles": "tmp/tiles",
+  "/app/logs": str(LOGS_FOLDER),
+  "/app/tiles": str(TILES_FOLDER),
   "/app/sponsorships": "" # This is edited by the interface
 }
 
