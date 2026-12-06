@@ -143,7 +143,7 @@ class DockerUtils:
         node.websites = data.get('websites', [])
         node.flags = data.get('flags', [])
 
-      # Override required/requested volumes
+        # Override required/requested volumes
         assert isinstance(node.volumes, list)
         required_volumes_found = set()
         for volume in node.volumes:
