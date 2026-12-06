@@ -18,8 +18,12 @@ def sanitize_node_name(name: str) -> str:
     return name
   return re.sub(r"\s+", "_", name.strip())
 
+DEFAULT_LAUNCH_YEAR = 2027
+
 ROOT = Path(__file__).parent.parent # repo root
 TEMP_FOLDER = "tmp"
+LOGS_FOLDER = Path(TEMP_FOLDER) / "logs"
+TILES_FOLDER = Path(TEMP_FOLDER) / "tiles"
 # Per-config runtime selections (device/port/volume/flag bindings) are cached
 # here so they survive a launcher restart.
 SETTINGS_FOLDER = "tmp/settings"
@@ -39,12 +43,8 @@ LAST_RUN_NAME = "last_run.json"
 CONTAINER_CONFIG_PATH = "/app/last_run.json"
 PYDANTIC_CONFIG_ENV = "PYDANTIC_CONFIG_PATH"
 
-DEFAULT_LAUNCH_YEAR = 2027
-
-LOGS_FOLDER = Path(TEMP_FOLDER) / "logs"
-TILES_FOLDER = Path(TEMP_FOLDER) / "tiles"
-
 # These will always exist upon startup
+# Paths are relative to the root folder
 REQUIRED_PATHS = [
   TEMP_FOLDER,
   LOGS_FOLDER,
